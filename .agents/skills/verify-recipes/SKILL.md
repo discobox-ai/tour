@@ -35,3 +35,29 @@ tmux -L tourv kill-server
   The box has `chromium`, no `freeze`/`termshot`.
 - Before/after: `git show main:.discobox/scripts/pre-harness` into a scratch
   copy and drive that the same way.
+
+## Driving it
+
+- `c` (Continue) writes `$HOME/.local/state/discobox-tour/completed` even on
+  a replay, which is why `HOME` must be a scratch directory: in the box's own
+  `HOME` it would make the box's launch skip the tour.
+- `1`–`9` open that chapter (10–12 have no number key) and leave the focus
+  on the chapter list. `Down`/`Up` move in the list.
+- `Enter` on the list moves the focus into the chapter; `Enter` again presses
+  its first button once it is in view, else it scrolls towards it. `Tab` moves
+  to the next button.
+- The first button is not always "Next". Ports ("Start a website") starts a
+  web server that outlives the tour, Secrets and requests ("Create the demo
+  request") files a real credential request in the owner's inbox, and Audit
+  ("Make 4 requests") sends requests. The scratch `HOME` contains none of
+  these: `Tab` to "Next" before `Enter` unless you mean to drive that action,
+  and deny a stray demo request in the host's inbox.
+- `q` exits with status 1; `c` with 0. Add `; echo EXIT=\$?` after the
+  script in the tmux command to see it.
+- `tmux -L tourv resize-window -x 60 -y 34` checks the narrow layout. Below
+  78 columns only the focused pane shows: press `Enter` on the list first to
+  see the chapter text rewrapped.
+- Key text in prose is `{ctrl+a_h}` markup: `_` becomes a space and the key is
+  drawn gold. Check a changed key renders gold, not literal braces.
+- The keys the tour names can only be checked against a real console window
+  (the host's), not in this pane: the tour draws text, it doesn't bind keys.
