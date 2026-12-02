@@ -11,3 +11,8 @@
   nothing in `.discobox/` may run on its own (no hooks or services). Why:
   bringing the repository to the standard (#8) generated a dev service and
   hooks that would have run Go tooling in every user's box.
+- Check every key the tour tells the user to press against the current
+  console keymap, as someone on their first and only box. The tour runs on a
+  new box, so a key that needs a second box to show up (the actions menu's
+  `l`, all discoboxes) does nothing for most readers; give the key that always
+  works first. The tour has twice named the wrong key for the box list.
