@@ -5,3 +5,8 @@
   `discobox` command it shows, or what it says about signing in), check every
   section of the README and change it with it. The README repeats what the
   tour shows, and nothing else keeps the two in step.
+- Check every key the tour tells the user to press against the current
+  console keymap, as someone on their first and only box. The tour runs on a
+  new box, so a key that needs a second box to show up (the actions menu's
+  `l`, all discoboxes) does nothing for most readers; give the key that always
+  works first. The tour has twice named the wrong key for the box list.
