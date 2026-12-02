@@ -253,7 +253,7 @@ build_content() {
       gap
       para 'The keyboard goes through one leader key, {ctrl+a}. Press it, release it, then press one more key: {ctrl+a_s} opens a shell, {ctrl+a_o} the tools, {ctrl+a_d} detaches. Every other key goes to the program in the focused pane, ctrl+c included.'
       gap
-      para 'You need not remember the keys. {ctrl+a_.} opens the palette: every action available where you are. Choose one with the arrows and {enter}, or click it. {F1} opens help anywhere.'
+      para 'You need not remember the keys. {ctrl+a_.} opens the actions menu: every action available where you are. Choose one with the arrows and {enter}, or click it. {ctrl+a_k} opens the palette, to find a box or a command by typing its name. {F1} opens help anywhere.'
       gap
       para 'You should rarely need it, but if the mouse misbehaves in a pane, {ctrl+a_m} turns mouse capture off and on again.'
       gap
@@ -276,7 +276,7 @@ build_content() {
       next_button "$sel"
       ;;
     console)
-      para 'This window opened straight into this box. The full console holds every box you have. Press {ctrl+a_._l}: the palette, then l for the list of boxes. It is the same screen *discobox_console* opens on your host:'
+      para 'This window opened straight into this box. The full console holds every box you have. Press {ctrl+a_h} for the list of boxes. Once you have more than one box, the actions menu has it too: {ctrl+a_._l}. It is the same screen *discobox_console* opens on your host:'
       gap
       code 'discobox console'
       gap
