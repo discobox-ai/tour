@@ -1,0 +1,12 @@
+# The dev loop (go tool task dev): re-parse and lint the tour script whenever
+# it changes. The tour runs in a terminal of its own, so nothing is run here.
+watch:
+  # watchnbuild skips hidden directories under a root, so the script's own
+  # directory is a root of its own.
+  paths: [., .discobox/scripts]
+  extensions: [sh]
+  include: [pre-harness]
+  exclude_dirs: [build]
+
+build:
+  command: go tool task build check:shell
