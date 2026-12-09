@@ -331,6 +331,7 @@ build_content() {
           gap
           para 'The website keeps running after the tour, until the box stops. Stop it here, or later with:'
           gap
+          # shellcheck disable=SC2016 # shown to the reader, not run here
           code 'kill "$(cat ~/.local/state/discobox-tour/site.pid)"'
           button 'Stop the website' sitestop
           ;;
@@ -708,8 +709,9 @@ focus_content() {
 focus_list() { focus=list bfocus=-1; if (( narrow )); then view=list; fi; }
 
 do_continue() {
-  mkdir -p -- "$state_dir" && touch -- "$state_dir/completed" ||
+  if ! { mkdir -p -- "$state_dir" && touch -- "$state_dir/completed"; }; then
     finish 1 '' 'Could not record the tour as finished. Your harness has not started.'
+  fi
   if (( replay )); then
     finish 0 '' "$GREEN✓$R Tour complete. Returning to your shell."
   fi

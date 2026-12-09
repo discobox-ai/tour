@@ -1,0 +1,9 @@
+waivers:
+  # The whole checkout is in every `discobox run discobox-ai/tour` box, so a
+  # hook or service in .discobox/ runs in every user's box, not only in a box
+  # developing the tour. A dev service would start a Go watch loop beside
+  # every tour, and hooks would run go tool task on the user's edits. CI and `go tool task ci` keep the checks instead.
+  - rule: discobox.hooks
+    reason: every tour user's box runs this repository's .discobox/; hooks there would run Go tooling in users' boxes
+  - rule: discobox.dev-service
+    reason: every tour user's box runs this repository's .discobox/; a dev service there would start a Go watch loop in every user's box
