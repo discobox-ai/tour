@@ -43,15 +43,19 @@ tmux -L tourv kill-server
   `HOME` it would make the box's launch skip the tour.
 - `1`–`9` open that chapter (10–12 have no number key) and leave the focus
   on the chapter list. `Down`/`Up` move in the list.
-- `Enter` on the list moves the focus into the chapter; `Enter` again presses
-  its first button once it is in view, else it scrolls towards it. `Tab` moves
-  to the next button.
+- From the chapter list, `Enter` or `Tab` focuses the chapter's first
+  button. In the chapter, `Tab` moves to the next button (in the wide layout,
+  past the last one back to the list), and `Enter` presses the focused button,
+  or first scrolls it into view if it is not.
 - The first button is not always "Next". Ports ("Start a website") starts a
   web server that outlives the tour, Secrets and requests ("Create the demo
   request") files a real credential request in the owner's inbox, and Audit
   ("Make 4 requests") sends requests. The scratch `HOME` contains none of
-  these: `Tab` to "Next" before `Enter` unless you mean to drive that action,
-  and deny a stray demo request in the host's inbox.
+  these. In those chapters, once the first button is focused, press `Tab`
+  once more to reach "Next" before `Enter`, unless you mean to drive that
+  action. "Next" lands with the next chapter's first button focused, so a run
+  of `Enter`s from chapter 6 presses "Start a website". Deny a stray demo
+  request in the host's inbox.
 - `q` exits with status 1; `c` with 0. Add `; echo EXIT=\$?` after the
   script in the tmux command to see it.
 - `tmux -L tourv resize-window -x 60 -y 34` checks the narrow layout. Below
