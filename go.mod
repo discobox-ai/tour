@@ -4,6 +4,7 @@ go 1.27.5
 
 tool (
 	github.com/discobox-ai/repostd/cmd/repocheck
+	github.com/discobox-ai/repostd/cmd/repovet
 	github.com/discobox-ai/watchnbuild/cmd/watchnbuild
 	github.com/go-task/task/v3/cmd/task
 	github.com/golangci/golangci-lint/v2/cmd/golangci-lint
@@ -105,7 +106,7 @@ require (
 	github.com/dave/dst v0.28.0 // indirect
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
 	github.com/denis-tingaikin/go-header v0.5.0 // indirect
-	github.com/discobox-ai/repostd v0.0.0-20261207011157-45f644643ccb // indirect
+	github.com/discobox-ai/repostd v0.0.0-20261230185800-e0e7003ea274 // indirect
 	github.com/discobox-ai/watchnbuild v0.1.1-0.20261025003757-d5a5be30398e // indirect
 	github.com/dlclark/regexp2/v2 v2.14.0 // indirect
 	github.com/dominikbraun/graph v0.23.0 // indirect

@@ -1,8 +1,8 @@
 version: "3"
 
 # The tour is one Bash script, .discobox/scripts/pre-harness. Go is here only
-# for the tools (task, repocheck, golangci-lint, watchnbuild) and the smoke
-# tests in test/; there is no binary to build or run.
+# for the tools (task, repocheck, repovet, golangci-lint, watchnbuild) and the
+# smoke tests in test/; there is no binary to build or run.
 
 vars:
   PACKAGES: ./...
@@ -40,10 +40,20 @@ tasks:
       - mkdir -p build/tools
       - go build -o build/tools/golangci-lint github.com/golangci/golangci-lint/v2/cmd/golangci-lint
 
+  build:vet-tool:
+    desc: Build the repovet binary check:vet runs
+    # Not `go tool -n repovet`: with GOCACHEPROG set (CI's shared cache), it
+    # prints a temporary path that is gone before go vet runs.
+    run: once
+    cmds:
+      - mkdir -p build/tools
+      - go build -o build/tools/repovet github.com/discobox-ai/repostd/cmd/repovet
+
   check:
     desc: Run static checks
     cmds:
       - task: check:go
+      - task: check:vet
       - task: check:repo
       - task: check:shell
       - task: check:actions
@@ -54,6 +64,13 @@ tasks:
       - build:lint-tool
     cmds:
       - ./build/tools/golangci-lint run
+
+  check:vet:
+    desc: Run the analyzers gopls flags and golangci-lint cannot run
+    deps:
+      - build:vet-tool
+    cmds:
+      - go vet -vettool=build/tools/repovet {{.PACKAGES}}
 
   check:repo:
     desc: Check the repository against the discobox-ai standard
@@ -93,7 +110,7 @@ tasks:
       - go generate {{.PACKAGES}}
 
   sync:
-    desc: Rewrite repostd-managed files and the ADR index
+    desc: Rewrite repostd-managed files and symlinks
     cmds:
       - go tool repocheck sync
 
