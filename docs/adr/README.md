@@ -12,7 +12,9 @@ Follow `template.md` and the `repostd` skill.
 
 ## Index
 
-<!-- repostd:adr-index -->
-| ADR | Title | Status |
-|---|---|---|
-<!-- /repostd:adr-index -->
+The index is printed from the ADR files, never kept in a file:
+`repocheck adr` (`go tool repocheck adr` in a Go repo) prints every ADR's ID,
+title and status, and `repocheck adr -status proposed` only those whose
+status starts so. Never add an index table or a list of ADRs here: every
+ADR pull request would add a line to it, and each one merged would leave
+every other open one conflicting.
